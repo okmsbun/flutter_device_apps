@@ -76,15 +76,22 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "2.2.0"
+    version: "2.3.0"
   flutter_device_apps_android:
+    dependency: "direct overridden"
+    description:
+      path: "../../flutter_device_apps_android"
+      relative: true
+    source: path
+    version: "2.2.0"
+  flutter_device_apps_ios:
     dependency: transitive
     description:
-      name: flutter_device_apps_android
-      sha256: "351de4b33e46777580bc2a469eaa202dc6e6c09bac86c003c6a1e9093620a378"
+      name: flutter_device_apps_ios
+      sha256: "75e3ec6b2c99927ef644352e1accb343952d5ec9cf488bd1d731ea2d845b9b84"
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.0"
+    version: "1.0.0"
   flutter_device_apps_linux:
     dependency: transitive
     description:

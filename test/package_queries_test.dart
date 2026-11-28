@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_device_apps/flutter_device_apps.dart' as legacy;
 import 'package:flutter_device_apps/flutter_device_apps_android.dart';
 import 'package:flutter_device_apps_android/flutter_device_apps_android.dart' as android;
+import 'package:flutter_device_apps_ios/flutter_device_apps_ios.dart' as ios;
 import 'package:flutter_device_apps_linux/flutter_device_apps_linux.dart' as linux;
 import 'package:flutter_device_apps_macos/flutter_device_apps_macos.dart' as macos;
 import 'package:flutter_test/flutter_test.dart';
@@ -34,10 +35,44 @@ void main() {
   test('the main imports expose the standalone platform APIs', () {
     expect(legacy.FlutterDeviceAppsAndroid, same(android.FlutterDeviceAppsAndroid));
     expect(FlutterDeviceAppsAndroid, same(android.FlutterDeviceAppsAndroid));
+    // Exercise the deprecated alias to verify backward compatibility.
+    // ignore: deprecated_member_use_from_same_package
+    expect(legacy.FlutterDeviceApps, same(android.FlutterDeviceAppsAndroid));
+    expect(legacy.FlutterDeviceAppsIos, same(ios.FlutterDeviceAppsIos));
     expect(legacy.FlutterDeviceAppsMacos, same(macos.FlutterDeviceAppsMacos));
     expect(legacy.MacosAppInfo, same(macos.MacosAppInfo));
     expect(legacy.FlutterDeviceAppsLinux, same(linux.FlutterDeviceAppsLinux));
     expect(legacy.LinuxAppInfo, same(linux.LinuxAppInfo));
+  });
+
+  test('the main import exposes all five standalone iOS methods', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    const channel = MethodChannel('flutter_device_apps_ios/methods');
+    final TestDefaultBinaryMessenger messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return call.method != 'openNotificationSettings';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    final Uri url = Uri.parse('mailto:demo@example.com');
+    expect(await legacy.FlutterDeviceAppsIos.openApp(url), isTrue);
+    expect(await legacy.FlutterDeviceAppsIos.openAppStore(appStoreId: '915056765'), isTrue);
+    expect(await legacy.FlutterDeviceAppsIos.openAppSettings(), isTrue);
+    expect(await legacy.FlutterDeviceAppsIos.openNotificationSettings(), isFalse);
+    expect(await legacy.FlutterDeviceAppsIos.openDefaultApplicationsSettings(), isTrue);
+
+    expect(calls.map((call) => (call.method, call.arguments)), [
+      ('openApp', 'mailto:demo@example.com'),
+      ('openAppStore', '915056765'),
+      ('openAppSettings', null),
+      ('openNotificationSettings', null),
+      ('openDefaultApplicationsSettings', null),
+    ]);
   });
 
   test('legacy model names resolve to the same Android types', () {

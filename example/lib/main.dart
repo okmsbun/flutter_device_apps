@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_device_apps/flutter_device_apps.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'ios_actions_screen.dart';
+
 typedef _AppEntry = ({String? name, String? identifier});
 
 void main() {
@@ -13,21 +15,22 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loadApps = kIsWeb
-        ? null
-        : switch (defaultTargetPlatform) {
-            TargetPlatform.android => _listAndroidApps,
-            TargetPlatform.macOS => _listMacosApps,
-            TargetPlatform.linux => _listLinuxApps,
-            _ => null,
-          };
+    final platform = kIsWeb ? null : defaultTargetPlatform;
+    final loadApps = switch (platform) {
+      TargetPlatform.android => _listAndroidApps,
+      TargetPlatform.macOS => _listMacosApps,
+      TargetPlatform.linux => _listLinuxApps,
+      _ => null,
+    };
     return MaterialApp(
       title: 'Flutter Device Apps',
-      home: loadApps == null
-          ? const Scaffold(
-              body: Center(child: Text('This example requires Android, macOS, or Linux.')),
-            )
-          : _InstalledAppsScreen(loadApps: loadApps),
+      home: switch (platform) {
+        TargetPlatform.iOS => const IosActionsScreen(),
+        _ when loadApps != null => _InstalledAppsScreen(loadApps: loadApps),
+        _ => const Scaffold(
+          body: Center(child: Text('This example requires Android, iOS, macOS, or Linux.')),
+        ),
+      },
     );
   }
 
