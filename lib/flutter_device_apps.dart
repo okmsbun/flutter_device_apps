@@ -3,6 +3,7 @@ library;
 
 import 'flutter_device_apps_android.dart';
 
+export 'package:flutter_device_apps_ios/flutter_device_apps_ios.dart';
 export 'package:flutter_device_apps_linux/flutter_device_apps_linux.dart';
 export 'package:flutter_device_apps_macos/flutter_device_apps_macos.dart';
 

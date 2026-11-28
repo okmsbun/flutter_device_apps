@@ -1,3 +1,8 @@
+## 2.3.0
+
+- Added the standalone iOS 1.0.0 dependency and re-exported `FlutterDeviceAppsIos` for opening app links, App Store pages, and Settings.
+- Added an iOS actions screen to the example. Existing Android, macOS, and Linux APIs, models, and the legacy Android alias retain their 2.2.0 behavior.
+
 ## 2.2.0
 
 - Updated `flutter_device_apps_linux` to `^1.1.1`, exposing `FlutterDeviceAppsLinux.discoverApps()` and its strongly typed multi-source Linux discovery models through the main package export.
