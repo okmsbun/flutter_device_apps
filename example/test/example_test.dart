@@ -1,6 +1,7 @@
 import 'package:example/main.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -50,4 +51,46 @@ void main() {
       TargetPlatform.linux,
     }),
   );
+
+  testWidgets('shows iOS opening actions instead of the installed apps screen', (tester) async {
+    const channel = MethodChannel('flutter_device_apps_ios/methods');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return call.method != 'openNotificationSettings';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    await tester.pumpWidget(const MainApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('iOS App Actions'), findsOneWidget);
+    expect(find.text('Installed Apps'), findsNothing);
+    expect(calls, isEmpty);
+
+    for (final (label, opened) in [
+      ('Open Universal Link', true),
+      ('Open non-HTTP URL', true),
+      ('Open App Store page', true),
+      ('Open app Settings', true),
+      ('Open notification Settings', false),
+      ('Open Default Apps Settings', true),
+    ]) {
+      final button = find.text(label);
+      await tester.scrollUntilVisible(button, 100, scrollable: find.byType(Scrollable).first);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.text('$label: $opened'), findsOneWidget);
+    }
+
+    expect(calls.map((call) => (call.method, call.arguments)), [
+      ('openApp', 'https://maps.apple.com/?ll=41.0082,28.9784'),
+      ('openApp', 'mailto:demo@example.com'),
+      ('openAppStore', '915056765'),
+      ('openAppSettings', null),
+      ('openNotificationSettings', null),
+      ('openDefaultApplicationsSettings', null),
+    ]);
+  }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 }
