@@ -1,3 +1,7 @@
+## 2.3.1
+
+- Improved Android `listApps()` performance when system apps are excluded, through `flutter_device_apps_android` 2.2.1.
+
 ## 2.3.0
 
 - Added the standalone iOS 1.0.0 dependency and re-exported `FlutterDeviceAppsIos` for opening app links, App Store pages, and Settings.

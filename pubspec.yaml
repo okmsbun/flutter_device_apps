@@ -1,6 +1,6 @@
 name: flutter_device_apps
 description: Discover installed apps on Android, macOS, and Linux. Open links, App Store pages, and Settings on iOS.
-version: 2.3.0
+version: 2.3.1
 repository: https://github.com/okmsbun/flutter_device_apps
 issue_tracker: https://github.com/okmsbun/flutter_device_apps/issues
 topics:

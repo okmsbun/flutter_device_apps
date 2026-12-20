@@ -7,71 +7,72 @@
 <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-purple.svg" alt="License: MIT"></a>
 </p>
 
-Use one Flutter import for installed-app discovery on Android, macOS, and
-Linux, and for opening app links, App Store pages, and Settings on iOS.
+List installed apps on Android, macOS, and Linux, and open apps, App Store
+pages, and Settings on iOS. One import for every platform.
 
-## Requirements
+## Features
 
-Requires Flutter 3.44+ and Dart 3.12+.
+### Find apps
+
+| | Android | macOS | Linux |
+| --- | :---: | :---: | :---: |
+| List installed apps | ✅ | ✅ | ✅ |
+| Look up an app by ID | ✅ | ✅ | ✅ |
+| Look up several apps in one call | ✅ | ✅ | — |
+| Filter by package name or bundle ID | ✅ | ✅ | — |
+| Search by text | — | — | ✅ |
+| List running apps | — | ✅ | — |
+| Find apps that can open a file | — | ✅ | ✅ |
+| Watch installs, updates, and removals | ✅ | — | — |
+
+On Linux, `discoverApps()` combines results from GIO, Flatpak, Snap, DPKG, RPM,
+Pacman, and Nix, with AppStream metadata.
+
+### Inspect apps
+
+| | Android | macOS | Linux |
+| --- | :---: | :---: | :---: |
+| Name and version | ✅ | ✅ | ✅ |
+| PNG icon | ✅ | ✅ | ✅ |
+| Install source | ✅ | ✅ | ✅ |
+| Frameworks, UI toolkits, and libraries | ✅ | ✅ | ✅ |
+| Languages, game engines, and runtimes | ✅ | ✅ | — |
+| App size | ✅ | ✅ | — |
+| Declared permissions or entitlements | ✅ | ✅ | — |
+| Developer, license, and homepage | — | — | ✅ |
+
+Technology detection recognizes Flutter, React Native, Electron, Jetpack
+Compose, SwiftUI, Qt, GTK, Unity, and more. Coverage varies by platform, and some
+details are unavailable for some apps.
+
+### Open and manage apps
+
+| | Android | iOS | macOS | Linux |
+| --- | :---: | :---: | :---: | :---: |
+| Open an app | ✅ | By URL | ✅ | ✅ |
+| Open a file in a chosen app | — | — | ✅ | — |
+| Show an app in Finder | — | — | ✅ | — |
+| Uninstall an app | With user confirmation | — | Move to Trash | — |
+| Open app settings | Any app | Your app | — | — |
+| Open notification and default app settings | — | ✅ | — | — |
+| Open an app's App Store page | — | ✅ | — | — |
+
+iOS has no general public API for listing or inspecting installed apps.
 
 ## Platforms
 
-| Platform | Requirements | Features and platform guide |
-| --- | --- | --- |
-| Android | API 24+ | List visible packages, inspect APK technologies, and watch app install or removal events. [Android package](https://pub.dev/packages/flutter_device_apps_android) |
-| iOS | Xcode 16.3+ and the host Flutter SDK’s minimum iOS version | Open Universal Links, non-HTTP URLs, App Store pages, and Settings. [iOS package](https://pub.dev/packages/flutter_device_apps_ios/versions/1.0.0) |
-| macOS | macOS 12+ | Discover app bundles, inspect Mach-O dependencies, and find apps that handle a file. [macOS package](https://pub.dev/packages/flutter_device_apps_macos) |
-| Linux | GTK 3 and GIO | Discover apps across GIO, Flatpak, Snap, DPKG, RPM, Pacman, Nix, and AppStream, check MIME handlers, and inspect ELF dependencies. [Linux package](https://pub.dev/packages/flutter_device_apps_linux) |
+| Platform | Requirements | Class | Documentation |
+| --- | --- | --- | --- |
+| Android | API 24+ | `FlutterDeviceAppsAndroid` | [Android guide](https://pub.dev/packages/flutter_device_apps_android) |
+| iOS | iOS 13+, Xcode 16.3+ | `FlutterDeviceAppsIos` | [iOS guide](https://pub.dev/packages/flutter_device_apps_ios) |
+| macOS | macOS 12+ | `FlutterDeviceAppsMacos` | [macOS guide](https://pub.dev/packages/flutter_device_apps_macos) |
+| Linux | GTK 3 and GIO | `FlutterDeviceAppsLinux` | [Linux guide](https://pub.dev/packages/flutter_device_apps_linux) |
 
-## Usage
+Requires Flutter 3.44+ and Dart 3.12+. Your Flutter SDK can require a newer
+minimum OS version. Call each class only on its own platform.
+[See the example code](doc/list-installed-android-apps.md).
 
-```sh
-flutter pub add flutter_device_apps
-```
-
-```dart
-import 'package:flutter_device_apps/flutter_device_apps.dart';
-```
-
-Use `FlutterDeviceAppsAndroid.listApps()`, `FlutterDeviceAppsMacos.listApps()`,
-or `FlutterDeviceAppsLinux.listApps()` on the matching platform. On Linux, you
-can also call `FlutterDeviceAppsLinux.discoverApps()` for normalized,
-multi-source discovery with strongly typed models and optional package
-inventory. Version 2.3.0 adds the iOS export and preserves the Android, macOS,
-and Linux APIs, models, and import paths from 2.2.0. The deprecated `FlutterDeviceApps`
-alias still resolves to `FlutterDeviceAppsAndroid` on every platform.
-
-See the [installed apps guide](doc/list-installed-android-apps.md) for a shared
-listing example. Each platform package has its own setup and API documentation.
-
-## iOS
-
-Use `FlutterDeviceAppsIos` through the same package import. The native plugin
-targets iOS 13.0 and supports Swift Package Manager and CocoaPods. Use Xcode
-16.3 or later for the required UIKit SDK declarations. Your host app also
-needs to meet its Flutter SDK’s minimum iOS version. Flutter 3.50, for example,
-requires iOS 15. [Flutter deployment support](https://docs.flutter.dev/reference/supported-platforms)
-
-| API | Minimum iOS | Behavior |
-| --- | --- | --- |
-| `openApp(Uri url)` | 13.0 | Opens an HTTP(S) Universal Link or a non-HTTP URL. |
-| `openAppStore({required String appStoreId})` | 13.0 | Opens the App Store page for a numeric ID. |
-| `openAppSettings()` | 13.0 | Opens the host app’s Settings page. |
-| `openNotificationSettings()` | 16.0 | Opens the host app’s notification Settings. |
-| `openDefaultApplicationsSettings()` | 18.3 | Opens the global Default Apps panel, where available. |
-
-For HTTP(S), the URL must be a Universal Link associated with the target app.
-The request returns `false` if iOS cannot open it as a Universal Link, with no
-browser fallback. Non-HTTP URLs such as `mailto:` and app-defined schemes use
-standard iOS routing. Settings APIs return `false` below their supported iOS
-versions. The Default Apps panel lets the user choose defaults.
-
-iOS offers no general public API to list installed apps or retrieve arbitrary
-app metadata or icons. Opening a URL does not verify installation of a
-particular app. See the [standalone iOS documentation](https://pub.dev/packages/flutter_device_apps_ios/versions/1.0.0)
-for examples and URL scheme limitations.
-
-## Community Standards
+## Contributing
 
 [Issues](https://github.com/okmsbun/flutter_device_apps/issues) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
 
