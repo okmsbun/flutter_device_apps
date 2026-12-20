@@ -45,7 +45,7 @@ void main() {
     expect(legacy.LinuxAppInfo, same(linux.LinuxAppInfo));
   });
 
-  test('the main import exposes all five standalone iOS methods', () async {
+  test('the main import exposes all standalone iOS methods', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
 
@@ -62,6 +62,7 @@ void main() {
     final Uri url = Uri.parse('mailto:demo@example.com');
     expect(await legacy.FlutterDeviceAppsIos.openApp(url), isTrue);
     expect(await legacy.FlutterDeviceAppsIos.openAppStore(appStoreId: '915056765'), isTrue);
+    expect(await legacy.FlutterDeviceAppsIos.openAppStoreReview(appStoreId: '915056765'), isTrue);
     expect(await legacy.FlutterDeviceAppsIos.openAppSettings(), isTrue);
     expect(await legacy.FlutterDeviceAppsIos.openNotificationSettings(), isFalse);
     expect(await legacy.FlutterDeviceAppsIos.openDefaultApplicationsSettings(), isTrue);
@@ -69,6 +70,7 @@ void main() {
     expect(calls.map((call) => (call.method, call.arguments)), [
       ('openApp', 'mailto:demo@example.com'),
       ('openAppStore', '915056765'),
+      ('openAppStoreReview', '915056765'),
       ('openAppSettings', null),
       ('openNotificationSettings', null),
       ('openDefaultApplicationsSettings', null),

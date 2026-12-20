@@ -92,6 +92,9 @@ class _IosActionsScreenState extends State<IosActionsScreen> {
                   _button('Open App Store page', () {
                     return FlutterDeviceAppsIos.openAppStore(appStoreId: _appStoreId.text);
                   }),
+                  _button('Write an App Store review', () {
+                    return FlutterDeviceAppsIos.openAppStoreReview(appStoreId: _appStoreId.text);
+                  }),
                   _button('Open app Settings', FlutterDeviceAppsIos.openAppSettings),
                   _button(
                     'Open notification Settings',
