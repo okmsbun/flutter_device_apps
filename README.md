@@ -56,6 +56,7 @@ details are unavailable for some apps.
 | Open app settings | Any app | Your app | — | — |
 | Open notification and default app settings | — | ✅ | — | — |
 | Open an app's App Store page | — | ✅ | — | — |
+| Open the App Store page for writing a review | — | ✅ | — | — |
 
 iOS has no general public API for listing or inspecting installed apps.
 

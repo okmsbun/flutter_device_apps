@@ -68,39 +68,39 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "2.3.1"
+    version: "2.4.0"
   flutter_device_apps_android:
     dependency: transitive
     description:
       name: flutter_device_apps_android
-      sha256: "351de4b33e46777580bc2a469eaa202dc6e6c09bac86c003c6a1e9093620a378"
+      sha256: "79610921763101d78540a152f6d1d6a277b939b79350ab820ccb1ff9baa11442"
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.0"
+    version: "2.3.0"
   flutter_device_apps_ios:
     dependency: transitive
     description:
       name: flutter_device_apps_ios
-      sha256: "75e3ec6b2c99927ef644352e1accb343952d5ec9cf488bd1d731ea2d845b9b84"
+      sha256: cf350357fb48ad209c0d26f8da87f9642a0ef523fbcfce14fad106e2da2516c4
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.0"
+    version: "1.1.0"
   flutter_device_apps_linux:
     dependency: transitive
     description:
       name: flutter_device_apps_linux
-      sha256: e64be1d858c45619610483a2d20c8d94e8bc517aa66b888cf78065699bb8a36b
+      sha256: "672db0186da32f36687e5c05dfb695396861895b71976bf86da44b79185676f2"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.1"
+    version: "1.1.2"
   flutter_device_apps_macos:
     dependency: transitive
     description:
       name: flutter_device_apps_macos
-      sha256: "1b7ebcc8ef159083de4a5eba011ea9ca24e6a56f6187027e767104ee1616b93d"
+      sha256: b189b9ec57f9ed62b38f84547b34109906a63a30630045e20ac7433c672eb13c
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.1.1"
   flutter_lints:
     dependency: "direct dev"
     description:

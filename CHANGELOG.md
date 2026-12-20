@@ -1,6 +1,11 @@
-## 2.3.1
+## 2.4.0
 
-- Improved Android `listApps()` performance when system apps are excluded, through `flutter_device_apps_android` 2.2.1.
+- **iOS 1.1.0:** Added `FlutterDeviceAppsIos.openAppStoreReview()` to open the App Store page for writing a review.
+- **Android 2.3.0:** Fixed `appChanges` reporting one change as several events, and improved `listApps()` performance when system apps are excluded.
+- **Android behavior change:** App updates now send only `updated`, without extra `removed` and `installed` events with `isReplacing: true`.
+- **macOS 1.1.1:** Fixed requests with `includeSize: true` delaying other calls.
+- **Linux 1.1.2:** Fixed `listApps()` waiting for a running `discoverApps()` call to finish.
+- Added the review action to the example and rewrote the README with feature comparison tables.
 
 ## 2.3.0
 
