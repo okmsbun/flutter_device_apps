@@ -68,15 +68,15 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "2.4.0"
+    version: "2.5.0"
   flutter_device_apps_android:
     dependency: transitive
     description:
       name: flutter_device_apps_android
-      sha256: "79610921763101d78540a152f6d1d6a277b939b79350ab820ccb1ff9baa11442"
+      sha256: "4e0eb5137023a386a075d79d55d382ee3590a984a062f66ca5a995fbe971fe9c"
       url: "https://pub.dev"
     source: hosted
-    version: "2.3.0"
+    version: "2.4.0"
   flutter_device_apps_ios:
     dependency: transitive
     description:

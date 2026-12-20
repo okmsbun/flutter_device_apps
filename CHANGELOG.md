@@ -1,3 +1,9 @@
+## 2.5.0
+
+- **Android 2.4.0:** Added unmasked adaptive icons. Pass `unmaskedIcons: true` to `listApps()` or `getApps()`, `unmaskedIcon: true` to `getApp()`, or `unmasked: true` to `getAppIcon()` to get full square icons without the device's icon shape. Icons are unchanged by default.
+- Added the package icon and the website, [flutterdeviceapps.okmsbun.com](https://flutterdeviceapps.okmsbun.com).
+- Shortened the README and added a banner. The feature comparison moved to [doc/features.md](doc/features.md).
+
 ## 2.4.0
 
 - **iOS 1.1.0:** Added `FlutterDeviceAppsIos.openAppStoreReview()` to open the App Store page for writing a review.
